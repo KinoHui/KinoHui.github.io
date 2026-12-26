@@ -20,6 +20,10 @@ ignoreFiles = ['static/images/og-default\.png$', 'static/images/og-default\.png\
     theme = "#00be91"
     favicon = "favicon.svg"
 
+  [params.label]
+    icon = "favicon.svg"
+    iconHeight = 32
+
   [params.homeInfoParams]
     Title = "Kino Notes"
     Content = "源码阅读、云原生与工程实践笔记。把复杂系统拆开，看清它们如何工作。"

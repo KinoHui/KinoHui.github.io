@@ -1,16 +1,46 @@
+{{- $postCount := len (where site.RegularPages "Type" "posts") -}}
+{{- $seriesCount := len site.Taxonomies.series -}}
 {{- with site.Params.homeInfoParams }}
 <article class="first-entry home-info">
+  <div class="notes-hero-copy">
+    <p class="notes-kicker"><span></span> KINO / FIELD NOTES</p>
     <header class="entry-header">
-        <h1>{{ .Title | markdownify }}</h1>
+      <h1>{{ .Title | markdownify }}<span class="notes-mint">.</span></h1>
     </header>
     <div class="entry-content md-content">
-        {{ $opts := dict "display" "block" }}
-        {{ .Content | $.Page.RenderString $opts }}
+      {{ $opts := dict "display" "block" }}
+      {{ .Content | $.Page.RenderString $opts }}
     </div>
-    <footer class="entry-footer">
-        {{ partial "social_icons.html" (dict "align" site.Params.homeInfoParams.AlignSocialIconsTo) }}
+    <footer class="entry-footer notes-hero-actions">
+      <a class="notes-button notes-primary" href="{{ "series/" | absURL }}">浏览系列</a>
+      <a class="notes-button notes-secondary" href="{{ "search/" | absURL }}">
+        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
+        搜索笔记
+      </a>
+      {{ partial "social_icons.html" (dict "align" site.Params.homeInfoParams.AlignSocialIconsTo) }}
     </footer>
+  </div>
+  <div class="notes-hero-visual">
+    <div class="notes-sheet notes-sheet-back" aria-hidden="true"></div>
+    <div class="notes-sheet notes-sheet-mid" aria-hidden="true"></div>
+    <div class="notes-sheet notes-sheet-front">
+      <div class="sheet-top"><img src="{{ "favicon.svg" | absURL }}" alt="" width="32" height="32"><span>NOTEBOOK / INDEX</span></div>
+      <div class="sheet-orbit" aria-hidden="true">
+        <svg viewBox="0 0 232 112" xmlns="http://www.w3.org/2000/svg" fill="none">
+          <defs><linearGradient id="notes-line" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#00be91" stop-opacity=".35"/><stop offset="1" stop-color="#00d9a3"/></linearGradient></defs>
+          <rect x="16" y="10" width="200" height="92" rx="13" stroke="url(#notes-line)" stroke-width="1.5"/>
+          <path d="M116 10v92" stroke="currentColor" stroke-opacity=".2"/>
+          <path d="m43 39-11 11 11 11m31-22 11 11-11 11m-12-22-8 22" stroke="#00be91" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M135 34h55m-55 16h40m-40 16h55m-55 16h29" stroke="#00be91" stroke-width="2" stroke-linecap="round" stroke-opacity=".75"/>
+          <path d="M32 80h53" stroke="currentColor" stroke-opacity=".22" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="notes-stats" aria-label="{{ $postCount }} 篇笔记，{{ $seriesCount }} 个系列">
+        <div><strong>{{ $postCount }}</strong><span>篇笔记</span></div>
+        <div><strong>{{ $seriesCount }}</strong><span>个系列</span></div>
+      </div>
+    </div>
+  </div>
 </article>
 {{- end -}}
-
 {{- partial "home_featured.html" . -}}
